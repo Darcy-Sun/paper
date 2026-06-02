@@ -1,0 +1,41 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[fontset=none]{ctex}
+\setCJKmainfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=Songti.ttc,
+  ItalicFont=Songti.ttc
+]{Songti.ttc}
+\setCJKsansfont[
+  Path=/System/Library/Fonts/,
+  BoldFont={STHeiti Medium.ttc}
+]{STHeiti Light.ttc}
+\setCJKmonofont[
+  Path=/System/Library/Fonts/Supplemental/
+]{Songti.ttc}
+
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  box/.style={draw=black!80, line width=.75pt, minimum width=2.75cm, minimum height=.95cm, align=center, fill=white},
+  head/.style={draw=blue!55!black, line width=.9pt, minimum width=2.9cm, minimum height=1.0cm, align=center, fill=blue!5, font=\sffamily\bfseries},
+  arrow/.style={-{Stealth[length=2.5mm]}, line width=.8pt, draw=black!75}
+]
+\node[head] (req) {关键请求};
+\node[box, right=1.0cm of req, yshift=1.15cm] (r1) {副本 1\\正常输出};
+\node[box, right=1.0cm of req] (r2) {副本 2\\位翻转异常};
+\node[box, right=1.0cm of req, yshift=-1.15cm] (r3) {副本 3\\正常输出};
+\node[head, right=1.25cm of r2] (vote) {多数表决\\剔除异常};
+\node[box, right=1.15cm of vote] (out) {可信结果\\继续服务};
+\node[box, below=1.15cm of vote] (ckpt) {检查点快照\\崩溃后恢复};
+\draw[arrow] (req) -- (r1);
+\draw[arrow] (req) -- (r2);
+\draw[arrow] (req) -- (r3);
+\draw[arrow] (r1) -- (vote);
+\draw[arrow] (r2) -- (vote);
+\draw[arrow] (r3) -- (vote);
+\draw[arrow] (vote) -- (out);
+\draw[arrow, dashed] (r2) -- node[right, font=\small] {重启 / 回滚} (ckpt);
+\draw[arrow, dashed] (ckpt) -- (r2);
+\end{tikzpicture}
+\end{document}

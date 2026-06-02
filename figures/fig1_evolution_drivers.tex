@@ -1,0 +1,53 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[fontset=none]{ctex}
+\setCJKmainfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=Songti.ttc,
+  ItalicFont=Songti.ttc
+]{Songti.ttc}
+\setCJKsansfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=Songti.ttc
+]{Songti.ttc}
+\setCJKmonofont[
+  Path=/System/Library/Fonts/Supplemental/
+]{Songti.ttc}
+
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\small,
+  group/.style={draw=black!45, line width=.7pt, fill=#1, rounded corners=2pt},
+  head/.style={font=\rmfamily\small\bfseries, align=center, text=black!88},
+  item/.style={draw=black!42, line width=.55pt, rounded corners=2pt, minimum width=3.35cm, minimum height=.78cm, align=center, fill=white, text=black!88},
+  arrow/.style={-{Stealth[length=2.5mm]}, line width=.9pt, draw=black!58},
+  note/.style={draw=black!42, line width=.55pt, rounded corners=2pt, align=center, fill=gray!7, minimum height=.78cm}
+]
+
+\node[item] (d1) at (0, -0.55) {高通量载荷数据};
+\node[item, below=.32cm of d1] (d2) {在轨智能处理};
+\node[item, below=.32cm of d2] (d3) {多星协同任务};
+\node[head, above=.34cm of d1] (dh) {任务需求变化};
+
+\node[item, right=1.55cm of d1] (b1) {先存储后下传受限};
+\node[item, below=.32cm of b1] (b2) {功能耦合与升级成本};
+\node[item, below=.32cm of b2] (b3) {算力孤岛与静态分配};
+\node[head, above=.34cm of b1] (bh) {传统体系瓶颈};
+
+\node[item, right=1.55cm of b1] (r1) {模块化服务封装};
+\node[item, below=.32cm of r1] (r2) {异构资源池化};
+\node[item, below=.32cm of r2] (r3) {轻量自治编排};
+\node[head, above=.34cm of r1] (rh) {云原生架构需求};
+
+\begin{scope}[on background layer]
+  \node[group=blue!5, fit=(dh)(d1)(d2)(d3), inner sep=.22cm] (dg) {};
+  \node[group=orange!8, fit=(bh)(b1)(b2)(b3), inner sep=.22cm] (bg) {};
+  \node[group=green!7, fit=(rh)(r1)(r2)(r3), inner sep=.22cm] (rg) {};
+\end{scope}
+
+\draw[arrow] (dg.east) -- node[above, font=\small, text=black!72] {驱动} (bg.west);
+\draw[arrow] (bg.east) -- node[above, font=\small, text=black!72] {转化为} (rg.west);
+
+\node[note, below=.72cm of b3, minimum width=10.8cm] (s) {空间约束形成适配边界：SWaP约束、辐射软错误、弱连接网络、实时性与可验证性};
+\end{tikzpicture}
+\end{document}

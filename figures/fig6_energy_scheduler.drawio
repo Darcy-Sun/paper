@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net" modified="2026-06-02T00:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="fig6_energy_scheduler" name="Page-1">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="760" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="能量感知调度与优雅降级流程" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=PingFang SC;fontSize=26;fontStyle=1;fontColor=#111111;" vertex="1" parent="1"><mxGeometry x="60" y="36" width="720" height="42" as="geometry"/></mxCell>
+        <mxCell id="m" value="监测输入" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#1f3a5f;strokeWidth=1.8;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="85" y="115" width="210" height="54" as="geometry"/></mxCell>
+<mxCell id="m1" value="电池 DoD / 发电功率" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.4;fontFamily=PingFang SC;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="85" y="205" width="210" height="54" as="geometry"/></mxCell>
+<mxCell id="m2" value="辐射区 / 链路窗口" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.4;fontFamily=PingFang SC;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="85" y="285" width="210" height="54" as="geometry"/></mxCell>
+<mxCell id="m3" value="任务优先级 / 截止期" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.4;fontFamily=PingFang SC;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="85" y="365" width="210" height="54" as="geometry"/></mxCell>
+<mxCell id="s" value="能量感知调度器" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#1f3a5f;strokeWidth=1.8;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="430" y="115" width="230" height="54" as="geometry"/></mxCell>
+<mxCell id="s1" value="评分：能量 + 算力 + 风险" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.4;fontFamily=PingFang SC;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="430" y="205" width="230" height="54" as="geometry"/></mxCell>
+<mxCell id="s2" value="选择节点 / 迁移副本" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.4;fontFamily=PingFang SC;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="430" y="285" width="230" height="54" as="geometry"/></mxCell>
+<mxCell id="s3" value="触发熔断或降级" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.4;fontFamily=PingFang SC;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="430" y="365" width="230" height="54" as="geometry"/></mxCell>
+<mxCell id="a" value="执行策略" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#1f3a5f;strokeWidth=1.8;fontFamily=PingFang SC;fontSize=17;fontStyle=1;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="800" y="115" width="230" height="54" as="geometry"/></mxCell>
+<mxCell id="a1" value="核心服务保活
+姿轨控 / 遥测" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.4;fontFamily=PingFang SC;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="800" y="205" width="230" height="54" as="geometry"/></mxCell>
+<mxCell id="a2" value="非核心服务暂停
+渲染 / 清洗" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.4;fontFamily=PingFang SC;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="800" y="285" width="230" height="54" as="geometry"/></mxCell>
+<mxCell id="a3" value="恢复后自动唤醒" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.4;fontFamily=PingFang SC;fontSize=15;fontColor=#111111;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="800" y="365" width="230" height="54" as="geometry"/></mxCell>
+<mxCell id="e1" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#3b3b3b;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="m" target="s"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#3b3b3b;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="s" target="a"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#3b3b3b;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="m1" target="s1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#3b3b3b;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="m2" target="s1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#3b3b3b;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="m3" target="s1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#3b3b3b;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="s1" target="a1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#3b3b3b;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="s2" target="a2"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e8" value="" style="endArrow=classic;html=1;rounded=0;strokeWidth=1.5;strokeColor=#3b3b3b;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="s3" target="a3"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

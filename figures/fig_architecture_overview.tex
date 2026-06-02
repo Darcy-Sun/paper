@@ -1,0 +1,57 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[fontset=none]{ctex}
+\setCJKmainfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=Songti.ttc,
+  ItalicFont=Songti.ttc
+]{Songti.ttc}
+\setCJKsansfont[
+  Path=/System/Library/Fonts/,
+  BoldFont={STHeiti Medium.ttc}
+]{STHeiti Light.ttc}
+\setCJKmonofont[
+  Path=/System/Library/Fonts/Supplemental/
+]{Songti.ttc}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\small,
+  layer/.style={draw=blue!55!black, line width=.85pt, minimum width=12.3cm, minimum height=.86cm, align=center, fill=blue!5, font=\rmfamily\small\bfseries},
+  module/.style={draw=black!48, line width=.55pt, minimum width=3.2cm, minimum height=.62cm, align=center, fill=white},
+  side/.style={draw=black!55, line width=.6pt, minimum width=2.45cm, minimum height=2.1cm, align=center, fill=gray!4},
+  arrow/.style={-{Stealth[length=2.25mm]}, line width=.7pt, draw=black!58}
+]
+\node[layer] (l4) {航天任务应用微服务层};
+\node[module, below=.16cm of l4, xshift=-4.05cm] (app1) {遥感处理与目标识别};
+\node[module, below=.16cm of l4] (app2) {星间路由与任务规划};
+\node[module, below=.16cm of l4, xshift=4.05cm] (app3) {遥测遥控与健康管理};
+
+\node[layer, below=1.05cm of l4] (l3) {星地与星间协同编排调度层};
+\node[module, below=.16cm of l3, xshift=-4.05cm] (sch1) {服务生命周期管理};
+\node[module, below=.16cm of l3] (sch2) {能量感知任务放置};
+\node[module, below=.16cm of l3, xshift=4.05cm] (sch3) {健康监测与资源重分配};
+
+\node[layer, below=1.05cm of l3] (l2) {空间服务网格与数据总线层};
+\node[module, below=.16cm of l2, xshift=-4.05cm] (net1) {服务发现与访问控制};
+\node[module, below=.16cm of l2] (net2) {DTN队列与消息重放};
+\node[module, below=.16cm of l2, xshift=4.05cm] (net3) {链路预测与路由适配};
+
+\node[layer, below=1.05cm of l2] (l1) {硬件抽象与异构算力虚拟化层};
+\node[module, below=.16cm of l1, xshift=-4.05cm] (hw1) {轻量运行时与沙箱};
+\node[module, below=.16cm of l1] (hw2) {资源描述与状态监测};
+\node[module, below=.16cm of l1, xshift=4.05cm] (hw3) {CPU、GPU、FPGA};
+
+\foreach \a/\b in {app1/sch1,app2/sch2,app3/sch3,sch1/net1,sch2/net2,sch3/net3,net1/hw1,net2/hw2,net3/hw3}{
+  \draw[arrow] (\a) -- (\b);
+}
+
+\node[side, left=.85cm of l2] (env) {空间环境约束\\[.16cm]SWaP\\辐射软错误\\弱连接网络};
+\node[side, right=.85cm of l2, fill=blue!5] (fault) {软件定义容错\\[.16cm]检测\\隔离\\恢复\\降级};
+\draw[arrow] (env) -- (l2);
+\draw[arrow] (l2) -- (fault);
+
+\begin{scope}[on background layer]
+  \node[draw=black!22, fill=gray!2, rounded corners=2pt, fit=(l4)(hw3)(env)(fault), inner sep=.18cm] {};
+\end{scope}
+\end{tikzpicture}
+\end{document}

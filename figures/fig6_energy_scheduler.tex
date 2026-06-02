@@ -1,0 +1,45 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[fontset=none]{ctex}
+\setCJKmainfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=Songti.ttc,
+  ItalicFont=Songti.ttc
+]{Songti.ttc}
+\setCJKsansfont[
+  Path=/System/Library/Fonts/,
+  BoldFont={STHeiti Medium.ttc}
+]{STHeiti Light.ttc}
+\setCJKmonofont[
+  Path=/System/Library/Fonts/Supplemental/
+]{Songti.ttc}
+
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  box/.style={draw=black!80, line width=.75pt, minimum width=3.05cm, minimum height=.95cm, align=center, fill=white},
+  head/.style={draw=blue!55!black, line width=.9pt, minimum width=3.05cm, minimum height=.95cm, align=center, fill=blue!5, font=\sffamily\bfseries},
+  arrow/.style={-{Stealth[length=2.4mm]}, line width=.8pt, draw=black!75}
+]
+\node[head] (m) {监测输入};
+\node[box, below=.45cm of m] (m1) {电池 DoD / 发电功率};
+\node[box, below=.35cm of m1] (m2) {辐射区 / 链路窗口};
+\node[box, below=.35cm of m2] (m3) {任务优先级 / 截止期};
+\node[head, right=1.25cm of m] (s) {能量感知调度器};
+\node[box, below=.45cm of s] (s1) {评分：能量 + 算力 + 风险};
+\node[box, below=.35cm of s1] (s2) {选择节点 / 迁移副本};
+\node[box, below=.35cm of s2] (s3) {触发熔断或降级};
+\node[head, right=1.25cm of s] (a) {执行策略};
+\node[box, below=.45cm of a] (a1) {核心服务保活\\姿轨控 / 遥测};
+\node[box, below=.35cm of a1] (a2) {非核心服务暂停\\渲染 / 清洗};
+\node[box, below=.35cm of a2] (a3) {恢复后自动唤醒};
+\draw[arrow] (m) -- (s);
+\draw[arrow] (m1) -- (s1);
+\draw[arrow] (m2) -- (s1);
+\draw[arrow] (m3) -- (s1);
+\draw[arrow] (s) -- (a);
+\draw[arrow] (s1) -- (a1);
+\draw[arrow] (s2) -- (a2);
+\draw[arrow] (s3) -- (a3);
+\end{tikzpicture}
+\end{document}

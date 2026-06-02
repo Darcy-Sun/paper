@@ -1,0 +1,65 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[fontset=none]{ctex}
+\setCJKmainfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=Songti.ttc,
+  ItalicFont=Songti.ttc
+]{Songti.ttc}
+\setCJKsansfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=Songti.ttc
+]{Songti.ttc}
+\setCJKmonofont[
+  Path=/System/Library/Fonts/Supplemental/
+]{Songti.ttc}
+
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\small,
+  head/.style={draw=black!55, line width=.7pt, minimum width=3.1cm, minimum height=.8cm, align=center, fill=black!5, font=\rmfamily\small\bfseries},
+  cell/.style={draw=black!42, line width=.55pt, minimum width=3.1cm, minimum height=.82cm, align=center, fill=white},
+  rowlabel/.style={draw=black!42, line width=.55pt, minimum width=3.1cm, minimum height=.82cm, align=center, fill=blue!5, font=\rmfamily\small\bfseries},
+  arrow/.style={-{Stealth[length=2.2mm]}, line width=.7pt, draw=black!58}
+]
+\node[head] (h0) at (0, 0) {约束类型};
+\node[head, right=.55cm of h0] (h1) {设计原则};
+\node[head, right=.55cm of h1] (h2) {关键机制};
+\node[head, right=.55cm of h2] (h3) {主要目标};
+
+\node[rowlabel, below=.38cm of h0] (c1) {资源约束};
+\node[cell, right=.55cm of c1] (p1) {低开销与可验证};
+\node[cell, right=.55cm of p1] (m1) {轻量运行时\\镜像裁剪};
+\node[cell, right=.55cm of m1] (o1) {降低常驻开销\\缩短恢复时间};
+
+\node[rowlabel, below=.34cm of c1] (c2) {能源约束};
+\node[cell, right=.55cm of c2] (p2) {任务分级保障};
+\node[cell, right=.55cm of p2] (m2) {能量感知调度\\优雅降级};
+\node[cell, right=.55cm of m2] (o2) {保障生命线服务\\控制非关键负载};
+
+\node[rowlabel, below=.34cm of c2] (c3) {链路约束};
+\node[cell, right=.55cm of c3] (p3) {失联自治};
+\node[cell, right=.55cm of p3] (m3) {异步队列\\DTN存储转发};
+\node[cell, right=.55cm of m3] (o3) {支持断连运行\\链路恢复后同步};
+
+\node[rowlabel, below=.34cm of c3] (c4) {拓扑约束};
+\node[cell, right=.55cm of c4] (p4) {动态服务发现};
+\node[cell, right=.55cm of p4] (m4) {链路预测\\路由与缓存协同};
+\node[cell, right=.55cm of m4] (o4) {适应星座变化\\减少误判失效};
+
+\node[rowlabel, below=.34cm of c4] (c5) {辐射约束};
+\node[cell, right=.55cm of c5] (p5) {故障可检测可恢复};
+\node[cell, right=.55cm of p5] (m5) {校验、检查点\\副本重启};
+\node[cell, right=.55cm of m5] (o5) {限制状态污染\\提高服务连续性};
+
+\foreach \i in {1,2,3,4,5}{
+  \draw[arrow] (c\i) -- (p\i);
+  \draw[arrow] (p\i) -- (m\i);
+  \draw[arrow] (m\i) -- (o\i);
+}
+
+\begin{scope}[on background layer]
+  \node[draw=black!25, fill=gray!3, rounded corners=2pt, fit=(h0)(h3)(c5)(o5), inner sep=.18cm] {};
+\end{scope}
+\end{tikzpicture}
+\end{document}

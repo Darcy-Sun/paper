@@ -1,0 +1,43 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[fontset=none]{ctex}
+\setCJKmainfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=Songti.ttc,
+  ItalicFont=Songti.ttc
+]{Songti.ttc}
+\setCJKsansfont[
+  Path=/System/Library/Fonts/,
+  BoldFont={STHeiti Medium.ttc}
+]{STHeiti Light.ttc}
+\setCJKmonofont[
+  Path=/System/Library/Fonts/Supplemental/
+]{Songti.ttc}
+
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\small,
+  nodebox/.style={draw=black!70, line width=.7pt, minimum width=2.6cm, minimum height=.95cm, align=center, fill=white},
+  bus/.style={draw=blue!55!black, line width=.85pt, minimum width=2.75cm, minimum height=.95cm, align=center, fill=blue!5, font=\rmfamily\small\bfseries},
+  note/.style={draw=black!42, line width=.55pt, rounded corners=2pt, align=center, fill=gray!6, minimum height=.62cm},
+  arrow/.style={-{Stealth[length=2.35mm]}, line width=.75pt, draw=black!65}
+]
+\node[nodebox] (s1) {卫星 A\\遥感微服务};
+\node[bus, right=.82cm of s1] (p1) {边车代理\\请求封装};
+\node[nodebox, right=.82cm of p1] (q) {本地可靠队列\\MRAM / 日志};
+\node[bus, right=.82cm of q] (link) {链路窗口\\激光 / 微波};
+\node[nodebox, right=.82cm of link] (s2) {卫星 B\\处理微服务};
+
+\node[note, above=.72cm of link, xshift=-1.05cm, minimum width=5.4cm] (available)
+  {链路可用：优先执行低时延服务调用};
+\node[note, below=.72cm of q, xshift=.78cm, minimum width=7.1cm] (stored)
+  {链路中断：请求写入可靠队列；恢复后重放、去重和合并};
+
+\draw[arrow] (s1) -- (p1);
+\draw[arrow] (p1) -- (q);
+\draw[arrow] (q) -- (link);
+\draw[arrow] (link) -- (s2);
+\draw[arrow, dashed] (available.south) -- ($(link.north)+(0,.08)$);
+\draw[arrow, dashed] (stored.north) -- ($(q.south)+(0,-.08)$);
+\end{tikzpicture}
+\end{document}

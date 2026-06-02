@@ -1,0 +1,60 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[fontset=none]{ctex}
+\setCJKmainfont[
+  Path=/System/Library/Fonts/Supplemental/,
+  BoldFont=Songti.ttc,
+  ItalicFont=Songti.ttc
+]{Songti.ttc}
+\setCJKsansfont[
+  Path=/System/Library/Fonts/,
+  BoldFont={STHeiti Medium.ttc}
+]{STHeiti Light.ttc}
+\setCJKmonofont[
+  Path=/System/Library/Fonts/Supplemental/
+]{Songti.ttc}
+
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\small,
+  head/.style={draw=black!55, line width=.7pt, minimum height=.78cm, align=center, fill=black!5, font=\rmfamily\small\bfseries},
+  cell/.style={draw=black!42, line width=.55pt, minimum height=.86cm, align=center, fill=white},
+  layer/.style={draw=blue!55!black, line width=.7pt, minimum height=.86cm, align=center, fill=blue!5, font=\rmfamily\small\bfseries},
+  arrow/.style={-{Stealth[length=2.2mm]}, line width=.7pt, draw=black!58}
+]
+\node[head, minimum width=2.45cm] (h0) at (0, 0) {故障来源};
+\node[head, minimum width=3.0cm, right=.5cm of h0] (h1) {作用层次};
+\node[head, minimum width=4.2cm, right=.5cm of h1] (h2) {典型机制};
+\node[head, minimum width=3.0cm, right=.5cm of h2] (h3) {容错目标};
+
+\node[cell, minimum width=2.45cm, below=.36cm of h0] (f1) {能源波动\\辐射风险};
+\node[layer, minimum width=3.0cm, right=.5cm of f1] (l1) {系统自适应层};
+\node[cell, minimum width=4.2cm, right=.5cm of l1] (m1) {任务分级、优雅降级\\生命线服务保障};
+\node[cell, minimum width=3.0cm, right=.5cm of m1] (g1) {关键功能连续};
+
+\node[cell, minimum width=2.45cm, below=.32cm of f1] (f2) {进程崩溃\\服务失联};
+\node[layer, minimum width=3.0cm, right=.5cm of f2] (l2) {运行服务层};
+\node[cell, minimum width=4.2cm, right=.5cm of l2] (m2) {副本表决、健康探针\\检查点恢复};
+\node[cell, minimum width=3.0cm, right=.5cm of m2] (g2) {快速隔离与恢复};
+
+\node[cell, minimum width=2.45cm, below=.32cm of f2] (f3) {链路中断\\状态分叉};
+\node[layer, minimum width=3.0cm, right=.5cm of f3] (l3) {数据通信层};
+\node[cell, minimum width=4.2cm, right=.5cm of l3] (m3) {EDAC校验、DTN重放\\CRDT合并};
+\node[cell, minimum width=3.0cm, right=.5cm of m3] (g3) {状态可追溯可合并};
+
+\node[cell, minimum width=2.45cm, below=.32cm of f3] (f4) {位翻转\\资源异常};
+\node[layer, minimum width=3.0cm, right=.5cm of f4] (l4) {基础支撑层};
+\node[cell, minimum width=4.2cm, right=.5cm of l4] (m4) {隔离沙箱、只读镜像\\资源状态监测};
+\node[cell, minimum width=3.0cm, right=.5cm of m4] (g4) {限制状态污染};
+
+\foreach \i in {1,2,3,4}{
+  \draw[arrow] (f\i) -- (l\i);
+  \draw[arrow] (l\i) -- (m\i);
+  \draw[arrow] (m\i) -- (g\i);
+}
+
+\begin{scope}[on background layer]
+  \node[draw=black!25, fill=gray!3, rounded corners=2pt, fit=(h0)(h3)(f4)(g4), inner sep=.18cm] {};
+\end{scope}
+\end{tikzpicture}
+\end{document}
