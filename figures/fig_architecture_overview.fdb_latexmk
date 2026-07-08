@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1780395632.6813 "fig_architecture_overview.xdv" "fig_architecture_overview.pdf" "fig_architecture_overview" 1780395632.87495 0
-  "fig_architecture_overview.xdv" 1780395632.62108 19864 4eb17ba6013e4edb15491748742f1347 "xelatex"
+["xdvipdfmx"] 1783306918.63318 "fig_architecture_overview.xdv" "fig_architecture_overview.pdf" "fig_architecture_overview" 1783306918.81926 0
+  "fig_architecture_overview.xdv" 1783306918.5946 17464 f2b156587f061c3fa3e75360b62e192d "xelatex"
   (generated)
   "fig_architecture_overview.pdf"
   (rewritten before read)
-["xelatex"] 1780395632.14533 "fig_architecture_overview.tex" "fig_architecture_overview.xdv" "fig_architecture_overview" 1780395632.87418 0
+["xelatex"] 1783306918.12445 "fig_architecture_overview.tex" "fig_architecture_overview.xdv" "fig_architecture_overview" 1783306918.81855 0
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifluatex.sty" 1572645307 492 1994775aa15b0d1289725a0b1bbc2d4c ""
@@ -125,8 +125,8 @@
   "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1780369462 5948568 3c5a52e8b68b953ca495bf740c190717 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "fig_architecture_overview.aux" 1780395632.62066 32 3985256e7290058c681f74d7a3565a19 "xelatex"
-  "fig_architecture_overview.tex" 1780395581.0867 2813 344841b361fbd7a860fc2c1b34dfc925 ""
+  "fig_architecture_overview.aux" 1783306918.59427 32 3985256e7290058c681f74d7a3565a19 "xelatex"
+  "fig_architecture_overview.tex" 1783306809.05691 2753 e48a4f8dc6a14b12c995258fbbcb0aec ""
   (generated)
   "fig_architecture_overview.aux"
   "fig_architecture_overview.log"

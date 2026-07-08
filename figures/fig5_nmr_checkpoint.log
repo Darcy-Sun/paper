@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.6.2)  2 JUN 2026 13:46
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.6.2)  7 JUL 2026 14:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -836,6 +836,20 @@ File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
 s/tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box68
+\pgf@layerboxsaved@background=\box69
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (./fig5_nmr_checkpoint.aux)
 \openout1 = `fig5_nmr_checkpoint.aux'.
 
@@ -913,37 +927,6 @@ LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
 (Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 17.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 17.
-
-Package fontspec Info: 
-(fontspec)             Script 'CJK' not explicitly supported within font
-(fontspec)             'STHeiti Light'. Check the typeset output, and if it is
-(fontspec)             okay then ignore this warning. Otherwise a different
-(fontspec)             font should be chosen.
-
-
-Package fontspec Info: 
-(fontspec)             Font family 'STHeitiLight.ttc(0)' created for font
-(fontspec)             'STHeiti Light.ttc' with options
-(fontspec)             [Script={CJK},Path={/System/Library/Fonts/},BoldFont={ST
-Heiti
-(fontspec)             Medium.ttc}].
-(fontspec)              
-(fontspec)              This font family consists of the following NFSS
-(fontspec)             series/shapes:
-(fontspec)              
-(fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->"[/System/Library/Fonts/STHeiti
-(fontspec)             Light.ttc]/OT:script=hani;language=dflt;"
-(fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->"[/System/Library/Fonts/STHeiti
-(fontspec)             Medium.ttc]/OT:script=hani;language=dflt;"
-(fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->"[/System/Library/Fonts/STHeiti
-(fontspec)             Light.ttc]/OT:script=hani;language=dflt;"
-(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
-(fontspec)             <->"[/System/Library/Fonts/STHeiti
-(fontspec)             Light.ttc]/OT:script=hani;language=dflt;"
-
  [1
 
 ]
@@ -954,12 +937,12 @@ L3 programming layer <2022/07/14>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 17737 strings out of 468168
- 434958 string characters out of 5432816
- 834493 words of memory out of 5000000
- 46175 multiletter control sequences out of 15000+600000
- 629507 words of font info for 60 fonts, out of 8000000 for 9000
+ 17930 strings out of 468168
+ 439433 string characters out of 5432816
+ 853666 words of memory out of 5000000
+ 46368 multiletter control sequences out of 15000+600000
+ 629459 words of font info for 54 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 117i,7n,121p,444b,727s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,7n,121p,444b,850s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on fig5_nmr_checkpoint.pdf (1 page).
+Output written on fig5_nmr_checkpoint.xdv (1 page, 22008 bytes).

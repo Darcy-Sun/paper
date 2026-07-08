@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1780396011.77091 "fig3_sdft_cross_layer.xdv" "fig3_sdft_cross_layer.pdf" "fig3_sdft_cross_layer" 1780396011.94239 0
-  "fig3_sdft_cross_layer.xdv" 1780396011.73263 20788 0f6084638dc9a57e034c2e9614fad6c3 "xelatex"
+["xdvipdfmx"] 1783407010.86808 "fig3_sdft_cross_layer.xdv" "fig3_sdft_cross_layer.pdf" "fig3_sdft_cross_layer" 1783407011.09261 0
+  "fig3_sdft_cross_layer.xdv" 1783407010.82611 31656 94d8bf0e408abd20a5564118a862f628 "xelatex"
   (generated)
   "fig3_sdft_cross_layer.pdf"
   (rewritten before read)
-["xelatex"] 1780396011.28547 "fig3_sdft_cross_layer.tex" "fig3_sdft_cross_layer.xdv" "fig3_sdft_cross_layer" 1780396011.94173 0
+["xelatex"] 1783407010.2498 "fig3_sdft_cross_layer.tex" "fig3_sdft_cross_layer.xdv" "fig3_sdft_cross_layer" 1783407011.09187 0
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifluatex.sty" 1572645307 492 1994775aa15b0d1289725a0b1bbc2d4c ""
@@ -28,6 +28,7 @@
   "/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex" 1673816307 22012 81b34a0aa8fa1a6158cc6220b00e4f10 ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex" 1601326656 8893 e851de2175338fdf7c17f3e091d94618 ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarybackgrounds.code.tex" 1601326656 4572 4a19637ef65ce88ad2f2d5064b69541d ""
+  "/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarycalc.code.tex" 1601326656 15929 463535aa2c4268fead6674a75c0e8266 ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfit.code.tex" 1673816307 3626 2d87dc681257fa32d07a8b3934b10f88 ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex" 1601326656 3937 3f208572dd82c71103831da976d74f1a ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex" 1608933718 11518 738408f795261b70ce8dd47459171309 ""
@@ -125,8 +126,8 @@
   "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1780369462 5948568 3c5a52e8b68b953ca495bf740c190717 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "fig3_sdft_cross_layer.aux" 1780396011.73223 32 3985256e7290058c681f74d7a3565a19 "xelatex"
-  "fig3_sdft_cross_layer.tex" 1780395991.18649 2909 4aa5077d66e8f6fd89ef552a20beff61 ""
+  "fig3_sdft_cross_layer.aux" 1783407010.82573 32 3985256e7290058c681f74d7a3565a19 "xelatex"
+  "fig3_sdft_cross_layer.tex" 1783406921.9318 3497 dd3b1be479d4f61d35be11a9860ee0fe ""
   (generated)
   "fig3_sdft_cross_layer.aux"
   "fig3_sdft_cross_layer.log"

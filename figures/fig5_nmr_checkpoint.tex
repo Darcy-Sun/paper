@@ -13,29 +13,52 @@
   Path=/System/Library/Fonts/Supplemental/
 ]{Songti.ttc}
 
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
 \begin{document}
 \begin{tikzpicture}[
-  font=\sffamily,
-  box/.style={draw=black!80, line width=.75pt, minimum width=2.75cm, minimum height=.95cm, align=center, fill=white},
-  head/.style={draw=blue!55!black, line width=.9pt, minimum width=2.9cm, minimum height=1.0cm, align=center, fill=blue!5, font=\sffamily\bfseries},
-  arrow/.style={-{Stealth[length=2.5mm]}, line width=.8pt, draw=black!75}
+  font=\rmfamily\small,
+  stage/.style={draw=blue!55!black, line width=.85pt, rounded corners=2pt, minimum width=2.6cm, minimum height=.86cm, align=center, fill=blue!6, font=\rmfamily\small\bfseries},
+  replica/.style={draw=black!48, line width=.55pt, rounded corners=2pt, minimum width=2.15cm, minimum height=.58cm, align=center, fill=white},
+  store/.style={draw=green!40!black, line width=.65pt, rounded corners=2pt, minimum width=2.75cm, minimum height=.78cm, align=center, fill=green!5},
+  warn/.style={draw=red!48!black, line width=.65pt, rounded corners=2pt, minimum width=2.75cm, minimum height=.78cm, align=center, fill=red!4},
+  note/.style={font=\rmfamily\footnotesize, text=black!70, align=center},
+  arrow/.style={-{Stealth[length=2.2mm]}, line width=.72pt, draw=black!64},
+  soft/.style={-{Stealth[length=2.2mm]}, line width=.68pt, draw=black!52, dashed}
 ]
-\node[head] (req) {关键请求};
-\node[box, right=1.0cm of req, yshift=1.15cm] (r1) {副本 1\\正常输出};
-\node[box, right=1.0cm of req] (r2) {副本 2\\位翻转异常};
-\node[box, right=1.0cm of req, yshift=-1.15cm] (r3) {副本 3\\正常输出};
-\node[head, right=1.25cm of r2] (vote) {多数表决\\剔除异常};
-\node[box, right=1.15cm of vote] (out) {可信结果\\继续服务};
-\node[box, below=1.15cm of vote] (ckpt) {检查点快照\\崩溃后恢复};
-\draw[arrow] (req) -- (r1);
-\draw[arrow] (req) -- (r2);
-\draw[arrow] (req) -- (r3);
-\draw[arrow] (r1) -- (vote);
-\draw[arrow] (r2) -- (vote);
-\draw[arrow] (r3) -- (vote);
-\draw[arrow] (vote) -- (out);
-\draw[arrow, dashed] (r2) -- node[right, font=\small] {重启 / 回滚} (ckpt);
-\draw[arrow, dashed] (ckpt) -- (r2);
+
+\node[stage] (task) at (0, 1.1) {关键任务\\输入数据};
+
+\node[replica] (ra) at (3.15, 2.0) {副本A};
+\node[replica] (rb) at (3.15, 1.1) {副本B};
+\node[replica] (rc) at (3.15, .2) {副本C};
+\node[note] (repnote) at (3.15, 2.74) {隔离运行单元};
+
+\node[stage] (vote) at (6.35, 1.1) {输出比较\\多数表决};
+\node[stage] (commit) at (9.55, 1.1) {可信结果\\提交输出};
+
+\node[store] (ckpt) at (3.15, -1.35) {检查点存储\\中间状态/任务日志};
+\node[warn] (fault) at (6.35, -1.35) {异常副本\\隔离与重启};
+\node[store] (restore) at (9.55, -1.35) {最近一致状态\\回滚恢复};
+
+\draw[arrow] (task.east) -- ($(ra.west)+(-.05,0)$);
+\draw[arrow] (task.east) -- (rb.west);
+\draw[arrow] (task.east) -- ($(rc.west)+(-.05,0)$);
+\draw[arrow] (ra.east) -- (vote.west);
+\draw[arrow] (rb.east) -- (vote.west);
+\draw[arrow] (rc.east) -- (vote.west);
+\draw[arrow] (vote.east) -- node[note, above] {一致/多数一致} (commit.west);
+
+\draw[soft] (ra.south) -- (ckpt.north);
+\draw[soft] (rb.south) -- (ckpt.north);
+\draw[soft] (rc.south) -- node[note, left] {周期保存} (ckpt.north);
+\draw[soft] (vote.south) -- node[note, right] {输出偏离} (fault.north);
+\draw[arrow] (fault.east) -- (restore.west);
+\draw[soft] (restore.north) -- node[note, left] {重新纳入} (commit.south);
+\draw[soft] (ckpt.east) -- node[note, above] {提供恢复基线} (fault.west);
+
+\begin{scope}[on background layer]
+  \node[draw=black!18, fill=gray!2, rounded corners=3pt, fit=(task)(commit)(ckpt)(restore), inner sep=.22cm] {};
+  \node[draw=blue!20, fill=blue!2, rounded corners=3pt, fit=(ra)(rb)(rc)(repnote), inner sep=.12cm] {};
+\end{scope}
 \end{tikzpicture}
 \end{document}

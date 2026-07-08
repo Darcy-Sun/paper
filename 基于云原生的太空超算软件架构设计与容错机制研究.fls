@@ -103,6 +103,8 @@ INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/xetex.def
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/xetex.def
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/xetex.def
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/cite/cite.sty
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/cite/cite.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
@@ -221,6 +223,12 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr6.tfm
 INPUT ./figures/fig3_sdft_cross_layer.pdf
 INPUT ./figures/fig3_sdft_cross_layer.pdf
 INPUT ./figures/fig3_sdft_cross_layer.pdf
+INPUT ./figures/fig5_nmr_checkpoint.pdf
+INPUT ./figures/fig5_nmr_checkpoint.pdf
+INPUT ./figures/fig5_nmr_checkpoint.pdf
+INPUT ./figures/fig6_energy_scheduler.pdf
+INPUT ./figures/fig6_energy_scheduler.pdf
+INPUT ./figures/fig6_energy_scheduler.pdf
 INPUT ./figures/fig_architecture_overview.pdf
 INPUT ./figures/fig_architecture_overview.pdf
 INPUT ./figures/fig_architecture_overview.pdf

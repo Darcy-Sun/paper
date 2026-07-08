@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.6.2)  2 JUN 2026 18:26
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.6.2)  7 JUL 2026 14:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -846,6 +846,10 @@ s/tikzlibrarybackgrounds.code.tex
 File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@layerbox@background=\box68
 \pgf@layerboxsaved@background=\box69
+)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 ) (./fig3_sdft_cross_layer.aux)
 \openout1 = `fig3_sdft_cross_layer.aux'.
 
@@ -933,12 +937,12 @@ L3 programming layer <2022/07/14>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 17911 strings out of 468168
- 438767 string characters out of 5432816
- 852595 words of memory out of 5000000
- 46353 multiletter control sequences out of 15000+600000
+ 18013 strings out of 468168
+ 440941 string characters out of 5432816
+ 870940 words of memory out of 5000000
+ 46452 multiletter control sequences out of 15000+600000
  629451 words of font info for 53 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 117i,7n,121p,446b,845s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,7n,121p,446b,851s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on fig3_sdft_cross_layer.xdv (1 page, 20788 bytes).
+Output written on fig3_sdft_cross_layer.xdv (1 page, 31656 bytes).

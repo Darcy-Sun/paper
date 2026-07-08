@@ -16,42 +16,42 @@
 \begin{document}
 \begin{tikzpicture}[
   font=\rmfamily\small,
-  layer/.style={draw=blue!55!black, line width=.85pt, minimum width=12.3cm, minimum height=.86cm, align=center, fill=blue!5, font=\rmfamily\small\bfseries},
-  module/.style={draw=black!48, line width=.55pt, minimum width=3.2cm, minimum height=.62cm, align=center, fill=white},
-  side/.style={draw=black!55, line width=.6pt, minimum width=2.45cm, minimum height=2.1cm, align=center, fill=gray!4},
-  arrow/.style={-{Stealth[length=2.25mm]}, line width=.7pt, draw=black!58}
+  layer/.style={draw=blue!55!black, line width=.85pt, minimum width=12.4cm, minimum height=.88cm, align=center, fill=blue!5, font=\rmfamily\small\bfseries},
+  module/.style={draw=black!48, line width=.55pt, minimum width=3.15cm, minimum height=.64cm, align=center, fill=white},
+  side/.style={draw=black!55, line width=.6pt, minimum width=2.65cm, minimum height=2.5cm, align=center, fill=gray!4},
+  arrow/.style={-{Stealth[length=2.25mm]}, line width=.7pt, draw=black!58},
+  dashedarrow/.style={-{Stealth[length=2.25mm]}, line width=.7pt, draw=black!58, dashed}
 ]
-\node[layer] (l4) {航天任务应用微服务层};
-\node[module, below=.16cm of l4, xshift=-4.05cm] (app1) {遥感处理与目标识别};
-\node[module, below=.16cm of l4] (app2) {星间路由与任务规划};
-\node[module, below=.16cm of l4, xshift=4.05cm] (app3) {遥测遥控与健康管理};
 
-\node[layer, below=1.05cm of l4] (l3) {星地与星间协同编排调度层};
-\node[module, below=.16cm of l3, xshift=-4.05cm] (sch1) {服务生命周期管理};
-\node[module, below=.16cm of l3] (sch2) {能量感知任务放置};
-\node[module, below=.16cm of l3, xshift=4.05cm] (sch3) {健康监测与资源重分配};
+\node[layer] (sal) {SAL卫星适配层：卫星型号与外部协议去差异化};
+\node[module, below=.17cm of sal, xshift=-4.1cm] (sal1) {星间链路适配};
+\node[module, below=.17cm of sal] (sal2) {gRPC服务接口};
+\node[module, below=.17cm of sal, xshift=4.1cm] (sal3) {串口/句柄协议封装};
 
-\node[layer, below=1.05cm of l3] (l2) {空间服务网格与数据总线层};
-\node[module, below=.16cm of l2, xshift=-4.05cm] (net1) {服务发现与访问控制};
-\node[module, below=.16cm of l2] (net2) {DTN队列与消息重放};
-\node[module, below=.16cm of l2, xshift=4.05cm] (net3) {链路预测与路由适配};
+\node[layer, below=1.1cm of sal] (platform) {Platform通用平台层：遥控遥测、上注数传与任务执行};
+\node[module, below=.17cm of platform, xshift=-4.1cm] (plat1) {遥控执行者};
+\node[module, below=.17cm of platform] (plat2) {MQTT消息队列};
+\node[module, below=.17cm of platform, xshift=4.1cm] (plat3) {遥测/上注/数传};
 
-\node[layer, below=1.05cm of l2] (l1) {硬件抽象与异构算力虚拟化层};
-\node[module, below=.16cm of l1, xshift=-4.05cm] (hw1) {轻量运行时与沙箱};
-\node[module, below=.16cm of l1] (hw2) {资源描述与状态监测};
-\node[module, below=.16cm of l1, xshift=4.05cm] (hw3) {CPU、GPU、FPGA};
+\node[layer, below=1.1cm of platform] (ba) {BA板级与总线抽象层：底层硬件接口去差异化};
+\node[module, below=.17cm of ba, xshift=-4.1cm] (ba1) {串口设备};
+\node[module, below=.17cm of ba] (ba2) {CAN总线};
+\node[module, below=.17cm of ba, xshift=4.1cm] (ba3) {板级驱动/设备句柄};
 
-\foreach \a/\b in {app1/sch1,app2/sch2,app3/sch3,sch1/net1,sch2/net2,sch3/net3,net1/hw1,net2/hw2,net3/hw3}{
+\foreach \a/\b in {sal1/plat1,sal2/plat2,sal3/plat3,plat1/ba1,plat2/ba2,plat3/ba3}{
   \draw[arrow] (\a) -- (\b);
 }
 
-\node[side, left=.85cm of l2] (env) {空间环境约束\\[.16cm]SWaP\\辐射软错误\\弱连接网络};
-\node[side, right=.85cm of l2, fill=blue!5] (fault) {软件定义容错\\[.16cm]检测\\隔离\\恢复\\降级};
-\draw[arrow] (env) -- (l2);
-\draw[arrow] (l2) -- (fault);
+\node[side, left=.85cm of platform] (ground) {地面/星间接入\\[.16cm]遥控\\遥测\\上注数传};
+\node[side, right=.85cm of platform, fill=blue!5] (daemon) {Daemon自检恢复\\[.16cm]看门狗\\服务监听\\重启/备份覆盖};
+\draw[arrow] (ground) -- (sal);
+\draw[arrow] (sal) -- (ground);
+\draw[dashedarrow] (daemon) -- (sal);
+\draw[dashedarrow] (daemon) -- (platform);
+\draw[dashedarrow] (daemon) -- (ba);
 
 \begin{scope}[on background layer]
-  \node[draw=black!22, fill=gray!2, rounded corners=2pt, fit=(l4)(hw3)(env)(fault), inner sep=.18cm] {};
+  \node[draw=black!22, fill=gray!2, rounded corners=2pt, fit=(sal)(ba3)(ground)(daemon), inner sep=.18cm] {};
 \end{scope}
 \end{tikzpicture}
 \end{document}

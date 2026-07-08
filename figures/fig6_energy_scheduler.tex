@@ -13,33 +13,54 @@
   Path=/System/Library/Fonts/Supplemental/
 ]{Songti.ttc}
 
-\usetikzlibrary{arrows.meta,positioning}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
 \begin{document}
 \begin{tikzpicture}[
-  font=\sffamily,
-  box/.style={draw=black!80, line width=.75pt, minimum width=3.05cm, minimum height=.95cm, align=center, fill=white},
-  head/.style={draw=blue!55!black, line width=.9pt, minimum width=3.05cm, minimum height=.95cm, align=center, fill=blue!5, font=\sffamily\bfseries},
-  arrow/.style={-{Stealth[length=2.4mm]}, line width=.8pt, draw=black!75}
+  font=\rmfamily\small,
+  panel/.style={draw=black!45, line width=.62pt, rounded corners=2pt, minimum width=3.15cm, minimum height=1.05cm, align=center, fill=white},
+  panelblue/.style={draw=blue!55!black, line width=.85pt, rounded corners=2pt, minimum width=3.2cm, minimum height=1.05cm, align=center, fill=blue!6, font=\rmfamily\small\bfseries},
+  action/.style={draw=green!38!black, line width=.58pt, rounded corners=2pt, minimum width=2.95cm, minimum height=.7cm, align=center, fill=green!5},
+  risk/.style={draw=red!45!black, line width=.58pt, rounded corners=2pt, minimum width=2.95cm, minimum height=.7cm, align=center, fill=red!4},
+  note/.style={font=\rmfamily\footnotesize, text=black!70, align=center},
+  arrow/.style={-{Stealth[length=2.25mm]}, line width=.74pt, draw=black!66},
+  soft/.style={-{Stealth[length=2.25mm]}, line width=.7pt, draw=black!52, dashed}
 ]
-\node[head] (m) {监测输入};
-\node[box, below=.45cm of m] (m1) {电池 DoD / 发电功率};
-\node[box, below=.35cm of m1] (m2) {辐射区 / 链路窗口};
-\node[box, below=.35cm of m2] (m3) {任务优先级 / 截止期};
-\node[head, right=1.25cm of m] (s) {能量感知调度器};
-\node[box, below=.45cm of s] (s1) {评分：能量 + 算力 + 风险};
-\node[box, below=.35cm of s1] (s2) {选择节点 / 迁移副本};
-\node[box, below=.35cm of s2] (s3) {触发熔断或降级};
-\node[head, right=1.25cm of s] (a) {执行策略};
-\node[box, below=.45cm of a] (a1) {核心服务保活\\姿轨控 / 遥测};
-\node[box, below=.35cm of a1] (a2) {非核心服务暂停\\渲染 / 清洗};
-\node[box, below=.35cm of a2] (a3) {恢复后自动唤醒};
-\draw[arrow] (m) -- (s);
-\draw[arrow] (m1) -- (s1);
-\draw[arrow] (m2) -- (s1);
-\draw[arrow] (m3) -- (s1);
-\draw[arrow] (s) -- (a);
-\draw[arrow] (s1) -- (a1);
-\draw[arrow] (s2) -- (a2);
-\draw[arrow] (s3) -- (a3);
+
+\node[panelblue] (monitor) at (0, 1.65) {状态监测};
+\node[panel, below=.28cm of monitor] (m1) {能源余量\\发电功率/电池DoD};
+\node[panel, below=.18cm of m1] (m2) {链路窗口\\空间天气/辐射风险};
+\node[panel, below=.18cm of m2] (m3) {任务约束\\优先级/截止期};
+
+\node[panelblue] (assess) at (4.15, 1.65) {风险--资源评估};
+\node[risk, below=.28cm of assess] (level1) {正常运行};
+\node[risk, below=.18cm of level1] (level2) {资源收缩};
+\node[risk, below=.18cm of level2] (level3) {降级保护};
+
+\node[panelblue] (policy) at (8.25, 1.65) {调度策略生成};
+\node[action, below=.28cm of policy] (p1) {生命线服务保活};
+\node[action, below=.18cm of p1] (p2) {副本收缩/频率降低};
+\node[action, below=.18cm of p2] (p3) {非关键任务延迟迁移};
+
+\node[panelblue] (recover) at (4.15, -3.55) {恢复回切};
+\node[panel, left=.42cm of recover, minimum width=2.85cm] (r1) {风险回稳\\链路恢复};
+\node[panel, right=.42cm of recover, minimum width=2.85cm] (r2) {逐步唤醒\\恢复副本规模};
+
+\draw[arrow] (monitor.east) -- (assess.west);
+\draw[arrow] (assess.east) -- (policy.west);
+\draw[arrow] (policy.south) -- ++(0,-.55) -| (recover.east);
+\draw[soft] (recover.west) -- ++(-3.25,0) |- (monitor.south);
+
+\draw[soft] (m1.east) -- (level1.west);
+\draw[soft] (m2.east) -- (level2.west);
+\draw[soft] (m3.east) -- (level3.west);
+\draw[soft] (level1.east) -- (p1.west);
+\draw[soft] (level2.east) -- (p2.west);
+\draw[soft] (level3.east) -- (p3.west);
+
+\begin{scope}[on background layer]
+  \node[draw=black!18, fill=gray!2, rounded corners=3pt, fit=(monitor)(m3)(policy)(p3)(r1)(r2), inner sep=.22cm] {};
+  \node[draw=blue!18, fill=blue!2, rounded corners=2pt, fit=(level1)(level3), inner sep=.1cm] {};
+  \node[draw=green!22, fill=green!2, rounded corners=2pt, fit=(p1)(p3), inner sep=.1cm] {};
+\end{scope}
 \end{tikzpicture}
 \end{document}
