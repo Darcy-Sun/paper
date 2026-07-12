@@ -139,41 +139,105 @@ sequenceDiagram
     Plat->>SAL: 提交异步下传任务
     SAL->>Ext: 链路中断时缓存，链路恢复时断点续传
 ```
-### 图4：Daemon 自检恢复与系统降级状态机
+### 图4：Daemon 自检恢复与系统降级状态机（fig_daemon_recovery_state_machine）
 ```mermaid
 stateDiagram-v2
-    [*] --> L0_Normal: 系统启动
+    %% 状态机全局定义
+    [*] --> L0_常态巡检: 系统启动与基线建立
 
-    L0_Normal --> L1_Primary: 捕获异常退出 / 探针失败
-    L1_Primary --> L0_Normal: 容器重启成功
-    L1_Primary --> L2_Escalate: 连续重启失败 / 接口频繁超时
-    
-    L2_Escalate --> L0_Normal: 切换备份实例 / 版本回滚成功
-    L2_Escalate --> L3_System: 备份失效 / BA访问持续异常
-    
-    L3_System --> L0_Normal: 环境恢复 / 任务重组完成
-    L3_System --> [*]: 资源彻底枯竭，进入极简安全模式
+    L0_常态巡检 --> L1_服务恢复: 探针超时 / 辐射导致进程越界
+    L1_服务恢复 --> L0_常态巡检: 原位销毁 & 快照重启成功
 
-    state L0_Normal {
-        [*] --> 巡检守护
-        巡检守护 --> 看门狗喂狗
-        看门狗喂狗 --> 监听心跳与探针
+    L1_服务恢复 --> L2_数据协同: 连续重启失败 / 宿主节点失联
+    L2_数据协同 --> L0_常态巡检: 备用节点接管 / DTN状态重放成功
+
+    L2_数据协同 --> L3_系统降级: 集群大面积失联 / 能源严重告警
+    
+    L3_系统降级 --> L0_常态巡检: 环境恢复 (如出阴影区) / 资源重组完成
+    L3_系统降级 --> [*]: 资源彻底枯竭 (进入极简休眠模式)
+
+    %% L0 巡检状态 (对应：基础支撑层)
+    state L0_常态巡检 {
+        [*] --> 资源沙箱隔离
+        资源沙箱隔离 --> 定时健康探针
+        定时健康探针 --> 内存与只读镜像校验
     }
     
-    state L1_Primary {
-        [*] --> 记录错误计数
-        记录错误计数 --> 容器级重启
-        容器级重启 --> 暂停新请求接入
+    %% L1 服务级恢复 (对应：运行服务层)
+    state L1_服务恢复 {
+        [*] --> 阻断异常实例扩散
+        阻断异常实例扩散 --> 销毁污染容器
+        销毁污染容器 --> 基于Checkpoint拉起新实例
     }
     
-    state L2_Escalate {
-        [*] --> 启用单机备份实例
-        启用单机备份实例 --> 回滚至历史稳定镜像
+    %% L2 数据与节点级恢复 (对应：数据通信层)
+    state L2_数据协同 {
+        [*] --> 触发跨星NMR表决
+        触发跨星NMR表决 --> 启用可靠日志比对
+        启用可靠日志比对 --> 依赖DTN进行异步状态合并
     }
     
-    state L3_System {
-        [*] --> 触发遥测严重告警
-        触发遥测严重告警 --> 挂起非关键演化任务 (优雅降级)
-        挂起非关键演化任务 (优雅降级) --> 算力集中保障生命线
+    %% L3 系统级降级 (对应：系统自适应层)
+    state L3_系统降级 {
+        [*] --> 评估整星能量与可用算力
+        评估整星能量与可用算力 --> 挂起/驱逐非关键演化任务
+        挂起/驱逐非关键演化任务 --> 算力资源独占保障姿轨控
     }
+```
+
+### 图5：星载跨层软件定义容错体系映射图（取代原图3）fig_cross_layer_fault_tolerance
+```mermaid
+flowchart LR
+    %% 节点样式定义 (护眼学术风)
+    classDef fault fill:#ffebee,stroke:#c62828,stroke-width:1.5px,color:#b71c1c
+    classDef layer fill:#e3f2fd,stroke:#1565c0,stroke-width:1.5px,color:#0d47a1
+    classDef mech fill:#f5f5f5,stroke:#616161,stroke-width:1.5px
+    classDef goal fill:#e8f5e9,stroke:#2e7d32,stroke-width:1.5px,color:#1b5e20
+
+    %% 故障来源区
+    subgraph Faults [一. 空间故障来源]
+        direction TB
+        F1("辐射软错误 / 位翻转"):::fault
+        F2("进程崩溃 / 服务失联"):::fault
+        F3("链路骤断 / 状态分叉"):::fault
+        F4("能源波动 / 算力受限"):::fault
+    end
+
+    %% 容错作用层区
+    subgraph Layers [二. 容错作用层级]
+        direction TB
+        L1["基础支撑层 <br> (运行时与隔离)"]:::layer
+        L2["运行服务层 <br> (实例与任务状态)"]:::layer
+        L3["数据通信层 <br> (消息与共享数据)"]:::layer
+        L4["系统自适应层 <br> (全局资源策略)"]:::layer
+    end
+
+    %% 机制区
+    subgraph Mechanisms [三. 软件定义机制]
+        direction TB
+        M1["沙箱隔离 / 只读镜像 / 资源监测"]:::mech
+        M2["NMR跨节点表决 / 健康探针 / 快照重启"]:::mech
+        M3["EDAC校验 / 可靠日志 / DTN异步重放"]:::mech
+        M4["能量感知调度 / 副本收缩 / 优雅降级"]:::mech
+    end
+
+    %% 目标区
+    subgraph Goals [四. 保障目标]
+        direction TB
+        G1(["限制状态污染"]):::goal
+        G2(["快速隔离恢复"]):::goal
+        G3(["状态可追溯可合并"]):::goal
+        G4(["保障生命线连续"]):::goal
+    end
+
+    %% 主链路连线
+    F1 --> L1 --> M1 --> G1
+    F2 --> L2 --> M2 --> G2
+    F3 --> L3 --> M3 --> G3
+    F4 --> L4 --> M4 --> G4
+
+    %% 核心亮点：跨层级联触发线 (体现第四章精髓)
+    M1 -. "底层越权预警 <br> 触发实例隔离" .-> M2
+    F2 -. "大面积崩溃 <br> 触发系统降级" .-> M4
+    M3 -. "提供一致性数据支撑" .-> M2
 ```

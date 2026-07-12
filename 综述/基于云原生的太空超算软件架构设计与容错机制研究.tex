@@ -187,42 +187,16 @@ BA也是故障证据进入软件体系的起点。底层读写异常、总线超
 
 \subsection{三层数据流与更新边界}
 
-三层架构需要通过业务链路检验其边界是否有效。遥控链路的关键在于形成可确认的执行闭环，外部指令经SAL归一化后进入Platform执行者队列，再由BA完成设备操作或任务触发，执行结果应回到Platform形成状态事件并经SAL回传。遥测链路方向相反，其重点是将BA产生的设备状态和异常证据汇入Platform，由Platform完成聚合、压缩和告警判断，再由SAL依据链路窗口转发。上注链路面向程序包、模型、参数和任务配置，重点控制完整性校验、版本记录和回滚条件；数传链路面向载荷数据、日志和处理结果，重点处理缓存、分片、重传和带宽约束。表\ref{tab:data-flow}归纳四类业务链路的输入对象、处理路径和主要约束。
+三层架构需要通过业务链路检验其边界是否有效。遥控链路的关键在于形成可确认的执行闭环，外部指令经SAL归一化后进入Platform执行者队列，再由BA完成设备操作或任务触发，执行结果应回到Platform形成状态事件并经SAL回传。遥测链路方向相反，其重点是将BA产生的设备状态和异常证据汇入Platform，由Platform完成聚合、压缩和告警判断，再由SAL依据链路窗口转发。上注链路面向程序包、模型、参数和任务配置，重点控制完整性校验、版本记录和回滚条件；数传链路面向载荷数据、日志和处理结果，重点处理缓存、分片、重传和带宽约束。图\ref{fig:business-link-sequence}展示了四类业务链路在SAL、Platform和BA之间的典型流转关系。
 
-\begin{table}[htbp]
+\begin{figure}[htbp]
 \centering
-\caption{三层架构中的典型业务链路}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
-\toprule
-链路 & 输入对象 & 处理路径 & 主要约束 \\
-\midrule
-遥控 & 地面或星间指令 & SAL归一化，Platform判权排队，BA执行，结果回传 & 强确认、权限校验、执行可追溯 \\
-遥测 & 设备状态、任务状态、健康信息 & BA采集，Platform聚合告警，SAL按窗口转发 & 周期采集、优先级转发、告警及时性 \\
-上注 & 程序包、模型、参数、任务配置 & SAL接入，Platform分片校验、版本记录、准备回滚 & 完整性校验、版本一致性、可回退 \\
-数传 & 载荷数据、日志、处理结果 & Platform分片缓存，SAL按链路条件下传或延迟发送 & 带宽受限、窗口约束、断点续传 \\
-\bottomrule
-\end{tabular}
-\label{tab:data-flow}
-\end{table}
+\includegraphics[width=0.98\textwidth]{figures/fig_business_link_sequence.png}
+\caption{三层架构中的典型业务链路与层间流转关系}
+\label{fig:business-link-sequence}
+\end{figure}
 
-业务链路同时限定更新边界。影响外部接入和链路选择的修改应限制在SAL，影响算法模型、任务流程和调度策略的修改应限制在Platform，影响总线参数、驱动适配和设备访问规则的修改应限制在BA。若一次更新跨越多个层次，验证范围也会随之扩大，因此生命线服务、安全模式切换和关键设备访问逻辑应保持更保守的更新策略。表\ref{tab:layer-boundary}汇总三层职责和更新边界，用于说明受控更新在工程上应落到明确的修改域。
-
-\begin{table}[htbp]
-\centering
-\caption{SAL--Platform--BA三层架构与职责边界}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.45\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
-\toprule
-层次 & 主要职责 & 更新边界 \\
-\midrule
-SAL & 屏蔽卫星型号、星间链路和外部协议差异，完成协议归一化与链路选择 & 协议适配、链路策略、接口映射 \\
-Platform & 承载遥控遥测、上注数传、任务执行和调度策略 & 算法模型、任务流程、调度策略 \\
-BA & 屏蔽串口、CAN总线、板级驱动和设备句柄差异，提供统一设备访问语义 & 驱动适配、总线参数、设备访问规则 \\
-\bottomrule
-\end{tabular}
-\label{tab:layer-boundary}
-\end{table}
+业务链路同时限定更新边界。影响外部接入和链路选择的修改应限制在SAL，影响算法模型、任务流程和调度策略的修改应限制在Platform，影响总线参数、驱动适配和设备访问规则的修改应限制在BA。若一次更新跨越多个层次，验证范围也会随之扩大，因此生命线服务、安全模式切换和关键设备访问逻辑应保持更保守的更新策略。图\ref{fig:business-link-sequence}进一步说明，受控更新需要沿业务链路落到明确的修改域，避免协议适配、平台业务和硬件访问逻辑相互扩散。
 
 综上，SAL--Platform--BA三层架构将协议适配、平台业务和硬件访问限制在不同修改域内，使遥控、遥测、上注和数传等链路具备相对固定的执行路径，其边界划分也为后续容错机制确定了作用对象。
 
@@ -252,27 +226,16 @@ BA & 屏蔽串口、CAN总线、板级驱动和设备句柄差异，提供统一
 
 上述机制只有被组织成确定的处置流程，才能真正进入工程实现。副本执行解决的是结果是否可信，探针提供的是服务是否可用的证据，检查点保存的是任务能否继续执行的基础；但何时重启、何时回滚、何时升级为任务降级，不能分散在各个业务服务中临时决定。因此，可在运行服务层配置独立Daemon作为自检恢复服务，统一收集健康事实并触发分级处置。
 
-Daemon启动后首先打开看门狗，并启动两个协程。一个协程周期性喂狗，用于证明Daemon自身调度循环仍在运行。另一个协程监听SAL、Platform、BA以及关键容器的心跳、探针结果和关键接口超时状态。当某一服务出现异常退出、心跳丢失、探针失败或接口连续超时时，Daemon记录错误计数并执行分级恢复。首次或低频异常可触发容器重启，连续异常达到阈值后，可切换到单机备份实例或使用备份版本覆盖异常实例。若恢复后仍不能稳定运行，则上报Platform形成遥测告警，并触发任务降级或安全策略。表\ref{tab:daemon-recovery}给出了典型异常与处理动作的对应关系。
+Daemon启动后首先打开看门狗，并启动两个协程。一个协程周期性喂狗，用于证明Daemon自身调度循环仍在运行。另一个协程监听SAL、Platform、BA以及关键容器的心跳、探针结果和关键接口超时状态。当某一服务出现异常退出、心跳丢失、探针失败或接口连续超时时，Daemon不应只执行一次性重启，而应进入“监测--判定--恢复--复核”的闭环流程：首次或低频异常可触发容器重启，连续异常达到阈值后，可切换到单机备份实例或使用备份版本覆盖异常实例；若恢复后仍不能稳定运行，则上报Platform形成遥测告警，并触发任务降级或安全策略。图\ref{fig:daemon-recovery-state-machine}将这一闭环表达为状态机，用于说明健康事实如何被转换为分级恢复动作。
 
-\begin{table}[htbp]
+\begin{figure}[htbp]
 \centering
-\caption{Daemon自检恢复的异常检测、判据与分级处置}
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
-\toprule
-异常类型 & 检测来源 & 初级处置 & 升级处置 \\
-\midrule
-容器异常退出 & 容器状态、存活探针 & 重启容器，记录错误计数 & 切换备份实例或回滚版本 \\
-服务接口超时 & 心跳、关键接口调用结果 & 暂停新请求，重启相关服务 & 降级任务并触发遥测告警 \\
-BA访问异常 & BA状态码、总线超时事件 & 受限重试，返回安全默认值 & 标记设备不可用并调整任务 \\
-Daemon自身异常 & 看门狗喂狗状态 & 看门狗复位Daemon或相关服务 & 进入保守运行模式 \\
-\bottomrule
-\end{tabular}
-\label{tab:daemon-recovery}
-\end{table}
+\includegraphics[width=0.92\textwidth]{figures/fig_daemon_recovery_state_machine.png}
+\caption{Daemon自检恢复状态机}
+\label{fig:daemon-recovery-state-machine}
+\end{figure}
 
-Daemon机制与容器探针的关系是分层协同。探针负责提供进程级和接口级健康事实，Daemon负责把事实转换为恢复动作、错误累计和升级策略。这样的设计避免把所有恢复逻辑放入单个业务服务，也使SAL、Platform和BA的故障能够被限制在各自边界内处理。
+由此可见，Daemon机制与容器探针的关系是分层协同，而不是简单替代。探针负责提供进程级和接口级健康事实，Daemon负责依据状态机维护错误累计、选择恢复动作并决定是否升级处置。这样的设计避免把所有恢复逻辑放入单个业务服务，也使SAL、Platform和BA的故障能够被限制在各自边界内处理。
 
 \subsection{数据通信层容错}
 
@@ -292,14 +255,16 @@ Daemon机制与容器探针的关系是分层协同。探针负责提供进程�
 
 系统自适应还应具有可逆性。风险升高时，编排器可以收缩非关键服务、降低任务频率或迁移可延迟任务；能量、链路或辐射环境恢复后，被挂起的任务应能按状态重新进入执行队列。这样，任务降级才不会变成一次性故障处置，而是与环境变化和任务约束共同驱动的连续调度过程。
 
+将上述机制放回空间环境中，可以看到软件定义容错并不是单个恢复算法，而是面向不同故障传播路径的分层处置框架。图\ref{fig:cross-layer-fault-tolerance}对这一框架进行了归纳，辐射软错误更容易首先破坏底层状态，服务失联主要影响实例和任务连续性，链路中断会放大消息与共享状态的不一致，能源和算力波动则会迫使系统进入全局调度与降级。相应地，容错机制需要分别作用于隔离、恢复、补偿和降级等环节，最终目标是限制状态污染、恢复关键服务、保持状态可追溯，并保障生命线任务连续。
+
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig3_sdft_cross_layer.pdf}
-\caption{星载云原生软件定义容错的跨层作用关系}
-\label{fig:sdft-cross-layer}
+\includegraphics[width=0.98\textwidth]{figures/fig_cross_layer_fault_tolerance.png}
+\caption{星载云原生软件定义容错的跨层映射关系}
+\label{fig:cross-layer-fault-tolerance}
 \end{figure}
 
-综上，SDFT的作用不是替代硬件可靠性设计，而是在故障进入软件层后控制其传播范围。运行服务层负责实例失效后的服务恢复，数据通信层负责状态偏离和消息补偿，系统自适应层负责资源受限时的关键任务保障。三者共同构成星载云原生系统的软件层容错路径。
+因此，SDFT的作用不是替代硬件可靠性设计，而是在故障进入软件层后提供可分派、可升级的处置路径。基础支撑层、运行服务层、数据通信层和系统自适应层分别承担状态保护、服务恢复、消息补偿和任务保障职责，四者共同构成星载云原生系统的软件层容错闭环。
 
 \section{总结与展望}
 
