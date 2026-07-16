@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1783836448.56634 "基于云原生的太空超算软件架构设计与容错机制研究.xdv" "基于云原生的太空超算软件架构设计与容错机制研究.pdf" "基于云原生的太空超算软件架构设计与容错机制研究" 1783836449.18772 0
-  "基于云原生的太空超算软件架构设计与容错机制研究.xdv" 1783836448.50386 338640 37b4a85b8c2ab54dfbbedf6791cdb10d "xelatex"
+["xdvipdfmx"] 1784038251.74536 "基于云原生的太空超算软件架构设计与容错机制研究.xdv" "基于云原生的太空超算软件架构设计与容错机制研究.pdf" "基于云原生的太空超算软件架构设计与容错机制研究" 1784038252.95826 0
+  "基于云原生的太空超算软件架构设计与容错机制研究.xdv" 1784038251.68811 320712 0e8825416cc7454e17be0b8b4f93f0ce "xelatex"
   (generated)
   "基于云原生的太空超算软件架构设计与容错机制研究.pdf"
   (rewritten before read)
-["xelatex"] 1783836447.65407 "基于云原生的太空超算软件架构设计与容错机制研究.tex" "基于云原生的太空超算软件架构设计与容错机制研究.xdv" "基于云原生的太空超算软件架构设计与容错机制研究" 1783836449.18637 0
+["xelatex"] 1784038250.9943 "基于云原生的太空超算软件架构设计与容错机制研究.tex" "基于云原生的太空超算软件架构设计与容错机制研究.xdv" "基于云原生的太空超算软件架构设计与容错机制研究" 1784038252.95696 0
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -114,6 +114,7 @@
   "/usr/local/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty" 1579038678 6078 f1cb470c9199e7110a27851508ed7a5c ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/cite/cite.sty" 1425427964 26218 19edeff8cdc2bcb704e8051dc55eb5a7 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/cjk/texinput/CJKfntef.sty" 1634853225 12851 25a9b5cc006609feb5c9a20ce24a5392 ""
+  "/usr/local/texlive/2025/texmf-dist/tex/latex/colortbl/colortbl.sty" 1720383029 12726 67708fc852a887b2ba598148f60c3756 ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/ctex/config/ctex-name-utf8.cfg" 1657829894 1770 50e40a993c4c5ea72af9155aff7e605c ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/ctex/config/ctex.cfg" 1657829894 1230 140911b70e325208170dc573931e772d ""
   "/usr/local/texlive/2025/texmf-dist/tex/latex/ctex/config/ctexbackend.cfg" 1657829894 1904 e0018b8e661c6b3e37f6e4a53f472d74 ""
@@ -174,12 +175,14 @@
   "/usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf" 1739380943 42148 61becc7c670cd061bb319c643c27fdd4 ""
   "/usr/local/texlive/2025/texmf-var/web2c/xetex/xelatex.fmt" 1767353412 5639814 c0ac0754acfab3ebff7a5c5cc22eac91 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "figures/fig3_sdft_cross_layer.pdf" 1783577322.0193 45534 d01d7fd01e562cffbbaac40f2018ec07 ""
-  "figures/fig_architecture_overview.png" 1783787680.27089 202714 3e812943cee6654e5bc47af14949e08a ""
-  "figures/fig_logic_overview.png" 1783836170.05905 214998 64e54b6b9246ce7164df8f3ad90750cb ""
-  "基于云原生的太空超算软件架构设计与容错机制研究.aux" 1783836448.50238 6779 ab4a3d448ef422b36c0c08a6c8886683 "xelatex"
-  "基于云原生的太空超算软件架构设计与容错机制研究.out" 1783836448.5036 2748 6c3e1a14f8b7c2c94efbccbe3f8bab0e "xelatex"
-  "基于云原生的太空超算软件架构设计与容错机制研究.tex" 1783836322.58828 49865 1b95cd1cc8a79001a9ae15cf669430fc ""
+  "figures/fig_architecture_overview.png" 1783947664.95569 301898 0e5b2c9985b090542029141bde8a5aeb ""
+  "figures/fig_business_link_sequence.png" 1783947664.95661 310033 9fe0f195408c93d7b3c8dcd875129305 ""
+  "figures/fig_cross_layer_fault_tolerance.png" 1783947664.95766 349471 18a1a9b62474ca7429f355e6ed3374ed ""
+  "figures/fig_daemon_recovery_state_machine.png" 1783947664.95827 209749 95560893692286f8461c70f0299160f0 ""
+  "figures/fig_logic_overview.png" 1783951071.13452 234204 3a26704fbed4183b5bad45c3a54bc7f5 ""
+  "基于云原生的太空超算软件架构设计与容错机制研究.aux" 1784038251.68719 6531 a4725b09098c6f6fa29b60f60bf23f83 "xelatex"
+  "基于云原生的太空超算软件架构设计与容错机制研究.out" 1784038251.68792 2748 6c3e1a14f8b7c2c94efbccbe3f8bab0e "xelatex"
+  "基于云原生的太空超算软件架构设计与容错机制研究.tex" 1784038239.3081 46520 57137aa1f301b8378c2328b8d7669b02 ""
   (generated)
   "基于云原生的太空超算软件架构设计与容错机制研究.aux"
   "基于云原生的太空超算软件架构设计与容错机制研究.log"

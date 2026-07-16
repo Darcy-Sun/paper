@@ -241,3 +241,77 @@ flowchart LR
     F2 -. "大面积崩溃 <br> 触发系统降级" .-> M4
     M3 -. "提供一致性数据支撑" .-> M2
 ```
+```mermaid
+flowchart LR
+    %% 全局样式定义 (低饱和度学术护眼配色)
+    classDef fault fill:#ffe5e5,stroke:#ff9999,stroke-width:2px,color:#333,rx:5px,ry:5px;
+    classDef layer fill:#e5f0ff,stroke:#99c2ff,stroke-width:2px,color:#333,rx:5px,ry:5px;
+    classDef mech fill:#fffbe5,stroke:#ffe699,stroke-width:2px,color:#333,rx:5px,ry:5px;
+    classDef target fill:#e5ffe5,stroke:#99ff99,stroke-width:2px,color:#333,rx:20px,ry:20px;
+    classDef sdfTBox fill:none,stroke:#666,stroke-width:2px,stroke-dasharray: 5 5,color:#333;
+
+    %% 1. 故障模型列
+    subgraph Input [故 障 模 型]
+        direction TB
+        F1["辐射软错误<br>位翻转"]:::fault
+        F2["进程崩溃<br>服务失联"]:::fault
+        F3["链路骤断<br>状态分叉"]:::fault
+        F4["能源波动<br>算力受限"]:::fault
+    end
+
+    %% 2 & 3. 软件定义容错核心框架
+    subgraph SDFT [软 件 定 义 容 错（SDFT）框 架]
+        direction LR
+        
+        %% 2. 架构分层
+        subgraph Layers [架 构 分 层]
+            direction TB
+            L1["基础支撑层<br>(运行时与隔离)"]:::layer
+            L2["运行服务层<br>(实例与任务状态)"]:::layer
+            L3["数据通信层<br>(消息与共享数据)"]:::layer
+            L4["系统自适应层<br>(全局资源策略)"]:::layer
+        end
+
+        %% 3. 具体机制 (填补原图黑盒，精准对齐正文结论)
+        subgraph Mechanisms [容 错 机 制]
+            direction TB
+            M1["状态保护<br>(冗余校验 / 控制流检查)"]:::mech
+            M2["服务恢复<br>(Daemon分级 / NMR多副本)"]:::mech
+            M3["消息补偿<br>(CRDT状态合并 / DTN转发)"]:::mech
+            M4["任务保障<br>(资源动态收缩 / 优雅降级)"]:::mech
+        end
+
+        %% 层内映射 (虚线表示内部逻辑承接)
+        L1 -.-> M1
+        L2 -.-> M2
+        L3 -.-> M3
+        L4 -.-> M4
+    end
+
+    %% 4. 容错目标列
+    subgraph Goals [容 错 目 标]
+        direction TB
+        G1("限制状态污染"):::target
+        G2("快速隔离恢复"):::target
+        G3("状态可追溯可合并"):::target
+        G4("保障生命线连续"):::target
+    end
+
+    %% 跨列连线 (水平无交叉映射，与正文完全咬合)
+    F1 ==> L1
+    F2 ==> L2
+    F3 ==> L3
+    F4 ==> L4
+
+    M1 ==> G1
+    M2 ==> G2
+    M3 ==> G3
+    M4 ==> G4
+    
+    %% 如果你需要保留原图左下角那根表示“环境恶化导致级联故障”的红色虚线，
+    %% 可以取消下面这行代码的注释（删掉前面的 %% 即可）：
+    %% F4 -.-> |"故障级联"| F3
+
+    %% 应用 SDFT 框架虚线框样式
+    class SDFT sdfTBox
+```
