@@ -244,10 +244,10 @@ Californium 测试：真实辐射环境下的验证
 
 ### 页面文字
 
-- Californium-252 模拟 alpha 辐射影响
-- MM：SDC = 0.08%
-- FreeRTOS：SDC = 0.11%
-- 真实辐射测试中仍能有效降低静默错误
+- Fig. 5 统计 effective faults 中的结果分布
+- MM：有效故障中 SDC 约 0.210%
+- FreeRTOS：有效故障中 SDC 约 1.551%
+- 大部分有效故障被 ASPIS 检测或转化为非静默结果
 
 ### 配图
 
